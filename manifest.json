@@ -1,0 +1,161 @@
+{
+  "generated_at": "2026-03-04T22:14:36.445602+00:00",
+  "source": "kompetisi",
+  "cdn_base": null,
+  "events": [
+    {
+      "id": 3,
+      "slug": "area-speed-challenge-2025",
+      "folder": "id-3-area-speed-challenge-2025",
+      "banner": "kompetisi/id-3-area-speed-challenge-2025/banner.jpeg",
+      "photos": [
+        "kompetisi/id-3-area-speed-challenge-2025/photo-1.jpeg",
+        "kompetisi/id-3-area-speed-challenge-2025/photo-2.jpeg",
+        "kompetisi/id-3-area-speed-challenge-2025/photo-3.jpeg",
+        "kompetisi/id-3-area-speed-challenge-2025/photo-4.jpeg",
+        "kompetisi/id-3-area-speed-challenge-2025/photo-5.jpeg",
+        "kompetisi/id-3-area-speed-challenge-2025/photo-6.jpeg"
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "srd-fun-swimming-2023",
+      "folder": "id-4-srd-fun-swimming-2023",
+      "banner": "kompetisi/id-4-srd-fun-swimming-2023/banner.jpeg",
+      "photos": [
+        "kompetisi/id-4-srd-fun-swimming-2023/photo-1.jpeg",
+        "kompetisi/id-4-srd-fun-swimming-2023/photo-2.jpeg",
+        "kompetisi/id-4-srd-fun-swimming-2023/photo-3.jpeg",
+        "kompetisi/id-4-srd-fun-swimming-2023/photo-4.jpeg",
+        "kompetisi/id-4-srd-fun-swimming-2023/photo-5.jpeg",
+        "kompetisi/id-4-srd-fun-swimming-2023/photo-6.jpeg"
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "area-fun-swimming-competition-2023",
+      "folder": "id-5-area-fun-swimming-competition-2023",
+      "banner": "kompetisi/id-5-area-fun-swimming-competition-2023/banner.jpeg",
+      "photos": [
+        "kompetisi/id-5-area-fun-swimming-competition-2023/photo-1.jpeg",
+        "kompetisi/id-5-area-fun-swimming-competition-2023/photo-2.jpeg",
+        "kompetisi/id-5-area-fun-swimming-competition-2023/photo-3.jpeg",
+        "kompetisi/id-5-area-fun-swimming-competition-2023/photo-4.jpeg",
+        "kompetisi/id-5-area-fun-swimming-competition-2023/photo-5.jpeg",
+        "kompetisi/id-5-area-fun-swimming-competition-2023/photo-6.jpeg"
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "modern-aquatic-swimming-competition-ft-area",
+      "folder": "id-6-modern-aquatic-swimming-competition-ft-area",
+      "banner": "kompetisi/id-6-modern-aquatic-swimming-competition-ft-area/banner.jpeg",
+      "photos": [
+        "kompetisi/id-6-modern-aquatic-swimming-competition-ft-area/photo-1.jpeg",
+        "kompetisi/id-6-modern-aquatic-swimming-competition-ft-area/photo-2.jpeg",
+        "kompetisi/id-6-modern-aquatic-swimming-competition-ft-area/photo-3.jpeg",
+        "kompetisi/id-6-modern-aquatic-swimming-competition-ft-area/photo-4.jpeg",
+        "kompetisi/id-6-modern-aquatic-swimming-competition-ft-area/photo-5.jpeg",
+        "kompetisi/id-6-modern-aquatic-swimming-competition-ft-area/photo-6.jpeg"
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "banten-pemula-fun-swimming-ft-area",
+      "folder": "id-7-banten-pemula-fun-swimming-ft-area",
+      "banner": "kompetisi/id-7-banten-pemula-fun-swimming-ft-area/banner.jpeg",
+      "photos": [
+        "kompetisi/id-7-banten-pemula-fun-swimming-ft-area/photo-1.jpeg",
+        "kompetisi/id-7-banten-pemula-fun-swimming-ft-area/photo-2.jpeg",
+        "kompetisi/id-7-banten-pemula-fun-swimming-ft-area/photo-3.jpeg",
+        "kompetisi/id-7-banten-pemula-fun-swimming-ft-area/photo-4.jpeg",
+        "kompetisi/id-7-banten-pemula-fun-swimming-ft-area/photo-5.jpeg",
+        "kompetisi/id-7-banten-pemula-fun-swimming-ft-area/photo-6.jpeg"
+      ]
+    },
+    {
+      "id": 9,
+      "slug": "area-fun-swimming-championship",
+      "folder": "id-9-area-fun-swimming-championship",
+      "banner": "kompetisi/id-9-area-fun-swimming-championship/banner.jpeg",
+      "photos": [
+        "kompetisi/id-9-area-fun-swimming-championship/photo-1.jpeg",
+        "kompetisi/id-9-area-fun-swimming-championship/photo-2.jpeg",
+        "kompetisi/id-9-area-fun-swimming-championship/photo-3.jpeg",
+        "kompetisi/id-9-area-fun-swimming-championship/photo-4.jpeg",
+        "kompetisi/id-9-area-fun-swimming-championship/photo-5.jpeg",
+        "kompetisi/id-9-area-fun-swimming-championship/photo-6.jpeg"
+      ]
+    },
+    {
+      "id": 10,
+      "slug": "area-swimming-competition",
+      "folder": "id-10-area-swimming-competition",
+      "banner": "kompetisi/id-10-area-swimming-competition/banner.jpeg",
+      "photos": [
+        "kompetisi/id-10-area-swimming-competition/photo-1.jpeg",
+        "kompetisi/id-10-area-swimming-competition/photo-2.jpeg",
+        "kompetisi/id-10-area-swimming-competition/photo-3.jpeg",
+        "kompetisi/id-10-area-swimming-competition/photo-4.jpeg",
+        "kompetisi/id-10-area-swimming-competition/photo-5.jpeg",
+        "kompetisi/id-10-area-swimming-competition/photo-6.jpeg"
+      ]
+    },
+    {
+      "id": 11,
+      "slug": "area-swimming-championship",
+      "folder": "id-11-area-swimming-championship",
+      "banner": "kompetisi/id-11-area-swimming-championship/banner.jpeg",
+      "photos": [
+        "kompetisi/id-11-area-swimming-championship/photo-1.jpeg",
+        "kompetisi/id-11-area-swimming-championship/photo-2.jpeg",
+        "kompetisi/id-11-area-swimming-championship/photo-3.jpeg",
+        "kompetisi/id-11-area-swimming-championship/photo-4.jpeg",
+        "kompetisi/id-11-area-swimming-championship/photo-5.jpeg",
+        "kompetisi/id-11-area-swimming-championship/photo-6.jpeg"
+      ]
+    },
+    {
+      "id": 12,
+      "slug": "tirta-benteng-swimming-competition-series-2",
+      "folder": "id-12-tirta-benteng-swimming-competition-series-2",
+      "banner": "kompetisi/id-12-tirta-benteng-swimming-competition-series-2/banner.jpeg",
+      "photos": []
+    },
+    {
+      "id": 17,
+      "slug": "danyonif-cup-fun-swimming",
+      "folder": "id-17-danyonif-cup-fun-swimming",
+      "banner": "kompetisi/id-17-danyonif-cup-fun-swimming/banner.jpeg",
+      "photos": [
+        "kompetisi/id-17-danyonif-cup-fun-swimming/photo-1.jpeg",
+        "kompetisi/id-17-danyonif-cup-fun-swimming/photo-2.jpeg",
+        "kompetisi/id-17-danyonif-cup-fun-swimming/photo-3.jpeg",
+        "kompetisi/id-17-danyonif-cup-fun-swimming/photo-4.jpeg",
+        "kompetisi/id-17-danyonif-cup-fun-swimming/photo-5.jpeg",
+        "kompetisi/id-17-danyonif-cup-fun-swimming/photo-6.jpeg"
+      ]
+    },
+    {
+      "id": 18,
+      "slug": "pamulang-sport-centre-fun-swimming-2025",
+      "folder": "id-18-pamulang-sport-centre-fun-swimming-2025",
+      "banner": "kompetisi/id-18-pamulang-sport-centre-fun-swimming-2025/banner.jpeg",
+      "photos": [
+        "kompetisi/id-18-pamulang-sport-centre-fun-swimming-2025/photo-1.jpeg",
+        "kompetisi/id-18-pamulang-sport-centre-fun-swimming-2025/photo-2.jpeg",
+        "kompetisi/id-18-pamulang-sport-centre-fun-swimming-2025/photo-3.jpeg",
+        "kompetisi/id-18-pamulang-sport-centre-fun-swimming-2025/photo-4.jpeg",
+        "kompetisi/id-18-pamulang-sport-centre-fun-swimming-2025/photo-5.jpeg",
+        "kompetisi/id-18-pamulang-sport-centre-fun-swimming-2025/photo-6.jpeg"
+      ]
+    },
+    {
+      "id": 19,
+      "slug": "sportrix-funswimming-competition-2025",
+      "folder": "id-19-sportrix-funswimming-competition-2025",
+      "banner": "kompetisi/id-19-sportrix-funswimming-competition-2025/banner.jpeg",
+      "photos": []
+    }
+  ]
+}
