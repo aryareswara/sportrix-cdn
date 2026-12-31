@@ -595,6 +595,8 @@ def sync_from_kompetisi(library: Path) -> None:
             continue
         m = re.match(r"^id-(\d+)-(.+)$", src.name)
         dest = library / (drive_folder_name(int(m.group(1)), m.group(2)) if m else src.name)
+        dest.mkdir(parents=True, exist_ok=True)
+        (dest / "videos").mkdir(exist_ok=True)
         photos_dest = dest / "photos"
         has_banner = dest.exists() and any(dest.glob("banner.*"))
         src_banner = src / "banner.jpeg"
@@ -649,6 +651,7 @@ def cmd_drive(cfg: dict, args: argparse.Namespace) -> None:
             evdir = library / drive_folder_name(eid, slug)
             photos_dir = evdir / "photos"
             photos_dir.mkdir(parents=True, exist_ok=True)
+            (evdir / "videos").mkdir(exist_ok=True)
 
             # canonical banner: remove old banner.* so an extension change leaves no stale file
             for old in evdir.glob("banner.*"):
@@ -734,7 +737,8 @@ def cmd_drive(cfg: dict, args: argparse.Namespace) -> None:
         "(originals, not compressed)\n"
         "- `<id> <event name>/flyers/` - extra flyer variants from the zip, if any\n"
         "- `<id> <event name>/videos/` - videos from the event zip (originals, e.g. 13 mp4\n"
-        "  in `19 sportrix funswimming competition 2025`); never copied to kompetisi/\n"
+        "  in `19 sportrix funswimming competition 2025`); exists for every event (empty when\n"
+        "  the zip had none); never copied to kompetisi/\n"
         "- `_unassigned/` - archive items not mapped to an event in pipeline.json\n\n"
         "Folder naming: sportrix event id first, then the slug with '-' replaced by spaces,\n"
         "all lowercase. This is for the library only; the CDN still uses `id-<id>-<slug>`.\n\n"
