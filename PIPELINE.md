@@ -108,6 +108,12 @@ is straightforward: drop photos into `photos/`, then rerun `run` (selection +
 compression only happen on the way to `kompetisi/`). Staging files in `_tmp/`
 are removed after building `drive/` unless `--keep-tmp` is passed.
 
+Events that had **no source in the Drive archive** (ids 3-7, 9-11, 17, 18) are
+seeded from `kompetisi/` instead: `banner.jpeg` + `photos/photo-1..6.jpeg`
+(compressed selection only — the originals were never in the archive). Events
+that do come from the archive keep their full-resolution originals only, so
+`drive/` holds all 24 CDN events / 200 photos (~1 GB) without duplicates.
+
 ## Useful options
 
 | Option | Effect |

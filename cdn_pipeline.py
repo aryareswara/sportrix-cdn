@@ -523,6 +523,42 @@ def cmd_run(cfg: dict, args: argparse.Namespace) -> None:
             print(f"   ! {w}")
 
 
+def sync_from_kompetisi(library: Path) -> None:
+    """Add events that only exist in kompetisi/ (no Drive source archive) to the library."""
+    if not KOMPETISI_DIR.exists():
+        return
+    for src in sorted(KOMPETISI_DIR.iterdir(), key=lambda p: p.name.lower()):
+        if not src.is_dir():
+            continue
+        dest = library / src.name
+        photos_dest = dest / "photos"
+        has_banner = dest.exists() and any(dest.glob("banner.*"))
+        src_banner = src / "banner.jpeg"
+        src_photos = sorted(src.glob("photo-*.jpeg"))
+        copied: list[str] = []
+
+        if src_banner.exists() and not has_banner:
+            dest.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src_banner, dest / "banner.jpeg")
+            copied.append("banner.jpeg")
+
+        if src_photos:
+            existing = (
+                [p for p in photos_dest.iterdir() if p.is_file()]
+                if photos_dest.exists() else []
+            )
+            # Only seed from kompetisi/ when the library has no photos for this event yet;
+            # events from the archive already carry their full-resolution originals.
+            if not existing:
+                photos_dest.mkdir(parents=True, exist_ok=True)
+                for p in src_photos:
+                    shutil.copy2(p, photos_dest / p.name)
+                copied.append(f"{len(src_photos)} photos")
+
+        if copied:
+            print(f"   + kompetisi -> drive/{src.name}: {', '.join(copied)}")
+
+
 def cmd_drive(cfg: dict, args: argparse.Namespace) -> None:
     """Build the local `drive/` source library (all originals per event)."""
     events = fetch_events(cfg["api_url"])
@@ -611,6 +647,9 @@ def cmd_drive(cfg: dict, args: argparse.Namespace) -> None:
             for _, base in unused:
                 print(f"   - {base}")
 
+    print("\nSyncing events that only exist in kompetisi/ (compressed selection):")
+    sync_from_kompetisi(library)
+
     readme = library / "README.md"
     readme.write_text(
         "# drive/ - local source library\n\n"
@@ -623,6 +662,8 @@ def cmd_drive(cfg: dict, args: argparse.Namespace) -> None:
         "(originals, not compressed)\n"
         "- `id-<event_id>-<slug>/flyers/` - extra flyer variants from the zip, if any\n"
         "- `_unassigned/` - archive items not mapped to an event in pipeline.json\n\n"
+        "Events that had no source in the Drive archive are synced from `kompetisi/`:\n"
+        "`banner.jpeg` + `photos/photo-1..6.jpeg` (compressed selection only, no originals).\n\n"
         "`cdn_pipeline.py run` still reads the Drive archive (through `pipeline.json`);\n"
         "the 6-photo random pick + compression happens only when writing to `kompetisi/`.\n",
         encoding="utf-8",
