@@ -523,12 +523,121 @@ def cmd_run(cfg: dict, args: argparse.Namespace) -> None:
             print(f"   ! {w}")
 
 
+def cmd_drive(cfg: dict, args: argparse.Namespace) -> None:
+    """Build the local `drive/` source library (all originals per event)."""
+    events = fetch_events(cfg["api_url"])
+    groups = group_sources(cfg, args.only)
+    if not groups:
+        raise SystemExit("No sources matched --only")
+
+    archive = args.archive.expanduser().resolve()
+    if not archive.is_file():
+        raise SystemExit(f"Archive not found: {archive}")
+
+    library = ROOT / "drive"
+    library.mkdir(parents=True, exist_ok=True)
+    TMP_DIR.mkdir(parents=True, exist_ok=True)
+
+    print(f"{'id':>3}  {'banner':12} {'photos':>6}  folder")
+    print("-" * 90)
+    with zipfile.ZipFile(archive) as outer:
+        for eid in sorted(groups):
+            name = events.get(eid)
+            if not name:
+                raise SystemExit(f"[{eid}] not found in API event list")
+            slug = slugify(name)
+            evdir = library / f"id-{eid}-{slug}"
+            photos_dir = evdir / "photos"
+            photos_dir.mkdir(parents=True, exist_ok=True)
+
+            # canonical banner: remove old banner.* so an extension change leaves no stale file
+            for old in evdir.glob("banner.*"):
+                if old.is_file():
+                    old.unlink()
+
+            banner_written: Path | None = None
+            docs_written = 0
+            for src in groups[eid]:
+                item = str(src["item"])
+                info = find_archive_item(outer, item)
+                if info is None:
+                    raise SystemExit(f"[{eid}] '{item}' is not inside {archive.name}")
+                kind = src.get("kind")
+
+                if kind == "zip":
+                    zip_path = stage_item(outer, info, TMP_DIR / "zips" / Path(item).name)
+                    extracted = extract_images_from_zip(
+                        zip_path, TMP_DIR / "extracted" / str(src["key"])
+                    )
+                    for i, flyer in enumerate(extracted["flyers"]):
+                        if i == 0 and banner_written is None:
+                            banner_written = evdir / f"banner{flyer.suffix.lower()}"
+                            shutil.copy2(flyer, banner_written)
+                        else:
+                            extra_dir = evdir / "flyers"
+                            extra_dir.mkdir(exist_ok=True)
+                            shutil.copy2(flyer, extra_dir / flyer.name)
+                    for doc in extracted["docs"]:
+                        shutil.copy2(doc, photos_dir / doc.name)
+                        docs_written += 1
+                elif kind == "image":
+                    # explicit loose flyer overrides any embedded zip flyer
+                    img_path = stage_item(outer, info, TMP_DIR / "loose" / Path(item).name)
+                    banner_written = evdir / f"banner{img_path.suffix.lower()}"
+                    shutil.copy2(img_path, banner_written)
+                else:
+                    raise SystemExit(f"[{eid}] unknown kind '{kind}' in pipeline.json")
+
+            bname = banner_written.name if banner_written else "-"
+            print(f"{eid:>3}  {bname:12} {docs_written:>6}  drive/{evdir.name}")
+
+        # items in the archive that are not mapped to any event
+        configured = {Path(str(s["item"])).name.lower() for s in cfg["sources"]}
+        unused: list[tuple[zipfile.ZipInfo, str]] = []
+        for info in outer.infolist():
+            if info.is_dir():
+                continue
+            base = Path(info.filename.replace("\\", "/")).name
+            if base.lower() in configured:
+                continue
+            unused.append((info, base))
+        if unused:
+            un_dir = library / "_unassigned"
+            un_dir.mkdir(exist_ok=True)
+            for info, base in unused:
+                with outer.open(info) as s, open(un_dir / base, "wb") as d:
+                    shutil.copyfileobj(s, d, length=1024 * 1024)
+            print("\nUnassigned archive items copied to drive/_unassigned/:")
+            for _, base in unused:
+                print(f"   - {base}")
+
+    readme = library / "README.md"
+    readme.write_text(
+        "# drive/ - local source library\n\n"
+        f"Generated from `{archive.name}` by `cdn_pipeline.py drive --archive ...`.\n"
+        "This folder is gitignored (originals are large); it is your working library.\n\n"
+        "Layout:\n"
+        "- `id-<event_id>-<slug>/banner.png|jpeg` - canonical flyer (a loose flyer image "
+        "source wins over an embedded zip flyer)\n"
+        "- `id-<event_id>-<slug>/photos/` - ALL documentation photos from the event zip "
+        "(originals, not compressed)\n"
+        "- `id-<event_id>-<slug>/flyers/` - extra flyer variants from the zip, if any\n"
+        "- `_unassigned/` - archive items not mapped to an event in pipeline.json\n\n"
+        "`cdn_pipeline.py run` still reads the Drive archive (through `pipeline.json`);\n"
+        "the 6-photo random pick + compression happens only when writing to `kompetisi/`.\n",
+        encoding="utf-8",
+    )
+
+    if not args.keep_tmp:
+        cmd_clean()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Build CDN-ready event folders from the archived Drive folder."
     )
     parser.add_argument("command", nargs="?", default="run",
-                        choices=["run", "status", "clean"], help="Default: run")
+                        choices=["run", "status", "clean", "drive"], help="Default: run")
     parser.add_argument("--archive", type=Path,
                         help="Path to the Drive folder zip (contains nested event zips + flyers)")
     parser.add_argument("--only", default="",
@@ -539,6 +648,8 @@ def main() -> None:
                         help="Show the plan without touching kompetisi/ or manifests")
     parser.add_argument("--no-manifest", action="store_true",
                         help="Do not regenerate manifest.json / manifest.cdn.json")
+    parser.add_argument("--keep-tmp", action="store_true",
+                        help="drive command: keep _tmp/ staging files after building drive/")
     args = parser.parse_args()
 
     cfg = load_config()
@@ -549,7 +660,10 @@ def main() -> None:
         cmd_status(cfg)
         return
     if args.archive is None:
-        raise SystemExit("--archive <drive-folder.zip> is required for run")
+        raise SystemExit(f"--archive <drive-folder.zip> is required for {args.command}")
+    if args.command == "drive":
+        cmd_drive(cfg, args)
+        return
     cmd_run(cfg, args)
 
 

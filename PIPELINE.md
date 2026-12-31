@@ -31,8 +31,9 @@ kompetisi/id-<event_id>-<slug>/
 | File | Purpose |
 | --- | --- |
 | `pipeline.json` | Source mapping: Drive item name -> sportrix `event_id` + kind (`zip` / `image`), tuning knobs |
-| `cdn_pipeline.py` | The pipeline (`run`, `status`, `clean`) |
+| `cdn_pipeline.py` | The pipeline (`run`, `status`, `clean`, `drive`) |
 | `_tmp/` | Working dir (gitignored): `zips/`, `extracted/`, `loose/`, `events_api.json` |
+| `drive/` | Source library (gitignored, ~880 MB): every event's original flyer + ALL photos, organised per event |
 
 Nested zip numbering in Drive **does not match** sportrix event ids
 (e.g. `7. Tirta Benteng...zip` -> event id 8, `21. Sportrix...zip` -> id 19),
@@ -79,6 +80,34 @@ git push
 curl.exe "https://purge.jsdelivr.net/gh/aryareswara/sportrix-cdn@main/kompetisi/id-19-sportrix-funswimming-competition-2025/banner.jpeg"
 ```
 
+## Source library (`drive/`)
+
+`drive/` is the organised, local copy of everything that came out of the Drive
+archive. It is gitignored (originals are ~880 MB) and rebuilt with:
+
+```powershell
+.\.venv\Scripts\python cdn_pipeline.py drive --archive "C:\Users\<you>\Downloads\drive-download-....zip"
+```
+
+```
+drive/
+  id-8-tirta-benteng-fun-swimming-competition-ft-area/
+    banner.png            <- canonical flyer (loose flyer source wins over zip flyer)
+    photos/               <- ALL documentation photos from the zip, originals untouched
+      IMG20240601071019.jpg ...
+  id-12-.../ banner.png + photos/ (13)
+  id-19-.../ banner.png + photos/ (52)
+  id-21-.../ banner.png + photos/ (39)
+  id-22-.../ banner.png + photos/ (24)
+  id-26-.../ ... id-40-.../ banner.<ext> only (flyer-only events)
+  _unassigned/            <- archive items with no event mapping (2.png, 3.png)
+```
+
+The library mirrors the `kompetisi/` folder names, so adding/curating assets later
+is straightforward: drop photos into `photos/`, then rerun `run` (selection +
+compression only happen on the way to `kompetisi/`). Staging files in `_tmp/`
+are removed after building `drive/` unless `--keep-tmp` is passed.
+
 ## Useful options
 
 | Option | Effect |
@@ -89,6 +118,7 @@ curl.exe "https://purge.jsdelivr.net/gh/aryareswara/sportrix-cdn@main/kompetisi/
 | `--dry-run` | Print the plan only |
 | `--no-manifest` | Skip manifest regeneration |
 | `cdn_pipeline.py clean` | Delete `_tmp/` (~2.3 GB of extracted originals) |
+| `cdn_pipeline.py drive --archive ...` | Rebuild the `drive/` source library (banner + all originals per event) |
 | `cdn_pipeline.py status` | API events vs. CDN coverage vs. configured sources |
 
 Pinning exact photos/banner for an event: add to that source in `pipeline.json`:
