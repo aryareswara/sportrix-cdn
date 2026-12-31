@@ -6,6 +6,7 @@
   "banner_max_side": 1600,
   "photo_max_side": 1600,
   "jpeg_quality": 82,
+  "compress_if_over_kb": 600,
   "sources": [
     {
       "key": "tirta-benteng-2024",

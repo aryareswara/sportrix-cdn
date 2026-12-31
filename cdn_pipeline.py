@@ -299,6 +299,59 @@ def rebuild_manifests(cdn_base: str) -> None:
 # --------------------------------------------------------------------------- #
 # commands
 # --------------------------------------------------------------------------- #
+def cmd_compress(cfg: dict, args: argparse.Namespace) -> None:
+    """Re-encode oversized / heavy / EXIF-carrying assets in kompetisi/ in place."""
+    banner_side = int(cfg.get("banner_max_side", 1600))
+    photo_side = int(cfg.get("photo_max_side", 1600))
+    quality = int(cfg.get("jpeg_quality", 82))
+    max_kb = int(cfg.get("compress_if_over_kb", 600))
+
+    files: list[tuple[Path, int]] = []
+    for d in sorted(KOMPETISI_DIR.iterdir(), key=lambda p: p.name.lower()):
+        if not d.is_dir():
+            continue
+        for f in sorted(d.iterdir()):
+            if not f.is_file():
+                continue
+            if f.name.lower() == "banner.jpeg":
+                files.append((f, banner_side))
+            elif PHOTO_RE.match(f.name):
+                files.append((f, photo_side))
+
+    before_total = after_total = 0
+    changed: list[tuple[Path, float, float]] = []
+    dry = bool(getattr(args, "dry_run", False))
+
+    for f, max_side in files:
+        with Image.open(f) as im:
+            w, h = im.size
+            has_exif = len(im.getexif()) > 0
+        size = f.stat().st_size
+        kb = size / 1024
+        before_total += size
+        over = max(w, h) > max_side or kb > max_kb or has_exif
+        rel = f.relative_to(ROOT)
+        if not over:
+            after_total += size
+            continue
+        if dry:
+            print(f"   would compress {rel}: {w}x{h}, {kb:.0f} KB, exif={int(has_exif)}")
+            after_total += size
+            continue
+        nw, nh, nb = process_image(f, f, max_side, quality)
+        print(f"   {rel}: {w}x{h} {kb:.0f} KB -> {nw}x{nh} {nb / 1024:.0f} KB")
+        changed.append((f, kb, nb / 1024))
+        after_total += nb
+
+    print(
+        f"\nChecked {len(files)} files | changed {len(changed)} | "
+        f"{before_total / 1048576:.1f} MB -> {after_total / 1048576:.1f} MB"
+    )
+    if changed and not args.no_manifest:
+        print("Rebuilding manifests...")
+        rebuild_manifests(cfg["cdn_base"])
+
+
 def cmd_status(cfg: dict) -> None:
     events = fetch_events(cfg["api_url"])
     groups = group_sources(cfg)
@@ -678,7 +731,8 @@ def main() -> None:
         description="Build CDN-ready event folders from the archived Drive folder."
     )
     parser.add_argument("command", nargs="?", default="run",
-                        choices=["run", "status", "clean", "drive"], help="Default: run")
+                        choices=["run", "status", "clean", "drive", "compress"],
+                        help="Default: run")
     parser.add_argument("--archive", type=Path,
                         help="Path to the Drive folder zip (contains nested event zips + flyers)")
     parser.add_argument("--only", default="",
@@ -699,6 +753,9 @@ def main() -> None:
         return
     if args.command == "status":
         cmd_status(cfg)
+        return
+    if args.command == "compress":
+        cmd_compress(cfg, args)
         return
     if args.archive is None:
         raise SystemExit(f"--archive <drive-folder.zip> is required for {args.command}")

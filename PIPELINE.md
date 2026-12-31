@@ -125,6 +125,21 @@ that do come from the archive keep their full-resolution originals only, so
 | `--no-manifest` | Skip manifest regeneration |
 | `cdn_pipeline.py clean` | Delete `_tmp/` (~2.3 GB of extracted originals) |
 | `cdn_pipeline.py drive --archive ...` | Rebuild the `drive/` source library (banner + all originals per event) |
+| `cdn_pipeline.py compress [--dry-run]` | Re-encode any `kompetisi/` jpeg over `max_side`, over `compress_if_over_kb` KB, or carrying EXIF (in place) |
+
+## Compressing existing assets
+
+Over time `kompetisi/` accumulated full-resolution camera originals (up to
+5472px). `compress` scans every `banner.jpeg` / `photo-N.jpeg`, and only
+touches files that exceed `banner_max_side` / `photo_max_side`, are larger than
+`compress_if_over_kb` (600 KB), or still have EXIF. They are re-encoded in
+place with the same settings as `run` (q82, progressive, EXIF stripped) and the
+manifests are rebuilt. `drive/` is never touched.
+
+```powershell
+.\.venv\Scripts\python cdn_pipeline.py compress --dry-run
+.\.venv\Scripts\python cdn_pipeline.py compress
+```
 | `cdn_pipeline.py status` | API events vs. CDN coverage vs. configured sources |
 
 Pinning exact photos/banner for an event: add to that source in `pipeline.json`:
@@ -154,6 +169,7 @@ Pinning exact photos/banner for an event: add to that source in `pipeline.json`:
 - Archive items not referenced by `pipeline.json` are listed at the end of a run
   (`2.png` and `3.png` at the time of writing are Banten Finswimming info/training
   posters, not mapped to separate API events).
-- Old pre-pipeline assets (events 3-11, 17, 18) still contain full-resolution
-  originals (up to 5472px, ~150 MB of the repo). They are not touched by this
-  pipeline.
+- Legacy pre-pipeline assets (events 3-11, 17, 18) were partly full-resolution
+  (43 files, 146.8 MB). They were compressed in place with `compress`, bringing
+  `kompetisi/` from 167.7 MB to 33.9 MB; all 114 jpegs are now <=1600px,
+  <=600 KB, and EXIF-free. `drive/` still holds the untouched originals.
