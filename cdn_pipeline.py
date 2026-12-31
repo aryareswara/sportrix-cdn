@@ -169,10 +169,11 @@ def stage_item(outer: zipfile.ZipFile, info: zipfile.ZipInfo, dest: Path) -> Pat
     return dest
 
 
-def extract_images_from_zip(zip_path: Path, out_dir: Path) -> dict:
-    """Extract only images from an event zip; classify flyers vs photos."""
+def extract_images_from_zip(zip_path: Path, out_dir: Path, include_videos: bool = False) -> dict:
+    """Extract images (and optionally videos) from an event zip; classify flyers vs photos."""
     docs: list[Path] = []
     flyers: list[Path] = []
+    videos: list[Path] = []
     skipped_videos = 0
     skipped_other = 0
 
@@ -189,11 +190,12 @@ def extract_images_from_zip(zip_path: Path, out_dir: Path) -> dict:
             if not parts or is_junk(parts):
                 continue
             suffix = Path(parts[-1]).suffix.lower()
-            if suffix in VIDEO_EXTS:
-                skipped_videos += 1
-                continue
-            if suffix not in IMAGE_EXTS:
+            is_video = suffix in VIDEO_EXTS
+            if not is_video and suffix not in IMAGE_EXTS:
                 skipped_other += 1
+                continue
+            if is_video and not include_videos:
+                skipped_videos += 1
                 continue
 
             name = parts[-1]
@@ -209,7 +211,9 @@ def extract_images_from_zip(zip_path: Path, out_dir: Path) -> dict:
             with zf.open(info) as src, open(dest, "wb") as out:
                 shutil.copyfileobj(src, out, length=1024 * 1024)
 
-            if looks_like_flyer(parts):
+            if is_video:
+                videos.append(dest)
+            elif looks_like_flyer(parts):
                 flyers.append(dest)
             else:
                 docs.append(dest)
@@ -217,7 +221,8 @@ def extract_images_from_zip(zip_path: Path, out_dir: Path) -> dict:
     return {
         "docs": sorted(docs, key=lambda p: p.name.lower()),
         "flyers": sorted(flyers, key=lambda p: p.name.lower()),
-        "videos": skipped_videos,
+        "videos": sorted(videos, key=lambda p: p.name.lower()),
+        "skipped_videos": skipped_videos,
         "other": skipped_other,
     }
 
@@ -461,7 +466,7 @@ def cmd_run(cfg: dict, args: argparse.Namespace) -> None:
                     notes.append(
                         f"zip '{item}': {len(extracted['docs'])} docs, "
                         f"{len(extracted['flyers'])} flyer(s), "
-                        f"skipped {extracted['videos']} video(s)"
+                        f"skipped {extracted['skipped_videos']} video(s)"
                     )
                     if src.get("photo_files") and pinned is None:
                         pinned = list(src["photo_files"])
@@ -633,8 +638,8 @@ def cmd_drive(cfg: dict, args: argparse.Namespace) -> None:
     library.mkdir(parents=True, exist_ok=True)
     TMP_DIR.mkdir(parents=True, exist_ok=True)
 
-    print(f"{'id':>3}  {'banner':12} {'photos':>6}  folder")
-    print("-" * 90)
+    print(f"{'id':>3}  {'banner':12} {'photos':>6} {'videos':>6}  folder")
+    print("-" * 96)
     with zipfile.ZipFile(archive) as outer:
         for eid in sorted(groups):
             name = events.get(eid)
@@ -652,6 +657,7 @@ def cmd_drive(cfg: dict, args: argparse.Namespace) -> None:
 
             banner_written: Path | None = None
             docs_written = 0
+            videos_written = 0
             for src in groups[eid]:
                 item = str(src["item"])
                 info = find_archive_item(outer, item)
@@ -662,7 +668,7 @@ def cmd_drive(cfg: dict, args: argparse.Namespace) -> None:
                 if kind == "zip":
                     zip_path = stage_item(outer, info, TMP_DIR / "zips" / Path(item).name)
                     extracted = extract_images_from_zip(
-                        zip_path, TMP_DIR / "extracted" / str(src["key"])
+                        zip_path, TMP_DIR / "extracted" / str(src["key"]), include_videos=True
                     )
                     for i, flyer in enumerate(extracted["flyers"]):
                         if i == 0 and banner_written is None:
@@ -675,6 +681,12 @@ def cmd_drive(cfg: dict, args: argparse.Namespace) -> None:
                     for doc in extracted["docs"]:
                         shutil.copy2(doc, photos_dir / doc.name)
                         docs_written += 1
+                    if extracted["videos"]:
+                        videos_dir = evdir / "videos"
+                        videos_dir.mkdir(exist_ok=True)
+                        for vid in extracted["videos"]:
+                            shutil.copy2(vid, videos_dir / vid.name)
+                            videos_written += 1
                 elif kind == "image":
                     # explicit loose flyer overrides any embedded zip flyer
                     img_path = stage_item(outer, info, TMP_DIR / "loose" / Path(item).name)
@@ -684,7 +696,7 @@ def cmd_drive(cfg: dict, args: argparse.Namespace) -> None:
                     raise SystemExit(f"[{eid}] unknown kind '{kind}' in pipeline.json")
 
             bname = banner_written.name if banner_written else "-"
-            print(f"{eid:>3}  {bname:12} {docs_written:>6}  drive/{evdir.name}")
+            print(f"{eid:>3}  {bname:12} {docs_written:>6} {videos_written:>6}  drive/{evdir.name}")
 
         # items in the archive that are not mapped to any event
         configured = {Path(str(s["item"])).name.lower() for s in cfg["sources"]}
@@ -721,11 +733,11 @@ def cmd_drive(cfg: dict, args: argparse.Namespace) -> None:
         "- `<id> <event name>/photos/` - ALL documentation photos from the event zip "
         "(originals, not compressed)\n"
         "- `<id> <event name>/flyers/` - extra flyer variants from the zip, if any\n"
+        "- `<id> <event name>/videos/` - videos from the event zip (originals, e.g. 13 mp4\n"
+        "  in `19 sportrix funswimming competition 2025`); never copied to kompetisi/\n"
         "- `_unassigned/` - archive items not mapped to an event in pipeline.json\n\n"
         "Folder naming: sportrix event id first, then the slug with '-' replaced by spaces,\n"
         "all lowercase. This is for the library only; the CDN still uses `id-<id>-<slug>`.\n\n"
-        "Event zips only contained images + 13 mp4 videos in `21. Sportrix...zip`; videos are\n"
-        "not copied here (they stay inside the source archive).\n\n"
         "Events that had no source in the Drive archive are synced from `kompetisi/`:\n"
         "`banner.jpeg` + `photos/photo-1..6.jpeg` (compressed selection only, no originals).\n\n"
         "`cdn_pipeline.py run` still reads the Drive archive (through `pipeline.json`);\n"

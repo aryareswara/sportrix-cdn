@@ -33,7 +33,7 @@ kompetisi/id-<event_id>-<slug>/
 | `pipeline.json` | Source mapping: Drive item name -> sportrix `event_id` + kind (`zip` / `image`), tuning knobs |
 | `cdn_pipeline.py` | The pipeline (`run`, `status`, `clean`, `drive`) |
 | `_tmp/` | Working dir (gitignored): `zips/`, `extracted/`, `loose/`, `events_api.json` |
-| `drive/` | Source library (gitignored, ~880 MB): every event's original flyer + ALL photos, organised per event |
+| `drive/` | Source library (gitignored, ~1.6 GB): every event's flyer + ALL photos + videos, organised per event |
 
 Nested zip numbering in Drive **does not match** sportrix event ids
 (e.g. `7. Tirta Benteng...zip` -> event id 8, `21. Sportrix...zip` -> id 19),
@@ -100,7 +100,8 @@ drive/
     photos/               <- ALL documentation photos from the zip, originals untouched
       IMG20240601071019.jpg ...   (12)
   12 tirta benteng swimming competition series 2/   banner.png + photos/ (13)
-  19 sportrix funswimming competition 2025/         banner.png + photos/ (52)
+  19 sportrix funswimming competition 2025/
+    banner.png + photos/ (52) + videos/ (13 mp4, 583 MB)
   21 shero fun swimming competition 2025/           banner.png + photos/ (39)
   22 yss fun swim competition 2026/                 banner.png + photos/ (24)
   3 area speed challenge 2025/ ... 18 pamulang sport centre fun swimming 2025/
@@ -112,17 +113,19 @@ drive/
 
 Only 5 event zips were in the downloaded Drive archive (numbered 7, 16, 21, 22, 23):
 12 + 13 + 52 + 39 + 24 = **140 originals**, all present under `photos/`. The archive's
-13 `.mp4` videos (all inside `21. Sportrix...zip`) are intentionally not extracted,
-and the rest of the numbered series (other zip numbers) was never in this archive.
-Adding/curating assets is straightforward: drop photos into `photos/`, then rerun
-`run` (selection + compression only happen on the way to `kompetisi/`). Staging
-files in `_tmp/` are removed after building `drive/` unless `--keep-tmp` is passed.
+13 `.mp4` videos (all inside `21. Sportrix...zip`, 583 MB) are extracted to
+`19 sportrix funswimming competition 2025/videos/`; `run` never copies videos to
+`kompetisi/`. The rest of the numbered series (other zip numbers) was never in
+this archive. Adding/curating assets is straightforward: drop photos into
+`photos/`, then rerun `run` (selection + compression only happen on the way to
+`kompetisi/`). Staging files in `_tmp/` are removed after building `drive/`
+unless `--keep-tmp` is passed.
 
 Events that had **no source in the Drive archive** (ids 3-7, 9-11, 17, 18) are
 seeded from `kompetisi/` instead: `banner.jpeg` + `photos/photo-1..6.jpeg`
 (compressed selection only — the originals were never in the archive). Events
 that do come from the archive keep their full-resolution originals only, so
-`drive/` holds all 24 CDN events / 200 photos (~1 GB) without duplicates.
+`drive/` holds all 24 CDN events / 200 photos + 13 videos (~1.6 GB) without duplicates.
 
 ## Useful options
 
