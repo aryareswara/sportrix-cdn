@@ -576,6 +576,11 @@ def cmd_run(cfg: dict, args: argparse.Namespace) -> None:
             print(f"   ! {w}")
 
 
+def drive_folder_name(event_id: int, slug: str) -> str:
+    """Readable library folder name: `<id> <slug with spaces>`, e.g. `8 tirta benteng ...`."""
+    return f"{event_id} {slug.replace('-', ' ')}".lower()
+
+
 def sync_from_kompetisi(library: Path) -> None:
     """Add events that only exist in kompetisi/ (no Drive source archive) to the library."""
     if not KOMPETISI_DIR.exists():
@@ -583,7 +588,8 @@ def sync_from_kompetisi(library: Path) -> None:
     for src in sorted(KOMPETISI_DIR.iterdir(), key=lambda p: p.name.lower()):
         if not src.is_dir():
             continue
-        dest = library / src.name
+        m = re.match(r"^id-(\d+)-(.+)$", src.name)
+        dest = library / (drive_folder_name(int(m.group(1)), m.group(2)) if m else src.name)
         photos_dest = dest / "photos"
         has_banner = dest.exists() and any(dest.glob("banner.*"))
         src_banner = src / "banner.jpeg"
@@ -635,7 +641,7 @@ def cmd_drive(cfg: dict, args: argparse.Namespace) -> None:
             if not name:
                 raise SystemExit(f"[{eid}] not found in API event list")
             slug = slugify(name)
-            evdir = library / f"id-{eid}-{slug}"
+            evdir = library / drive_folder_name(eid, slug)
             photos_dir = evdir / "photos"
             photos_dir.mkdir(parents=True, exist_ok=True)
 
@@ -709,12 +715,17 @@ def cmd_drive(cfg: dict, args: argparse.Namespace) -> None:
         f"Generated from `{archive.name}` by `cdn_pipeline.py drive --archive ...`.\n"
         "This folder is gitignored (originals are large); it is your working library.\n\n"
         "Layout:\n"
-        "- `id-<event_id>-<slug>/banner.png|jpeg` - canonical flyer (a loose flyer image "
-        "source wins over an embedded zip flyer)\n"
-        "- `id-<event_id>-<slug>/photos/` - ALL documentation photos from the event zip "
+        "- `<id> <event name>/banner.png|jpeg` - canonical flyer, e.g. `8 tirta benteng "
+        "fun swimming competition ft area` (a loose flyer image source wins over an embedded "
+        "zip flyer)\n"
+        "- `<id> <event name>/photos/` - ALL documentation photos from the event zip "
         "(originals, not compressed)\n"
-        "- `id-<event_id>-<slug>/flyers/` - extra flyer variants from the zip, if any\n"
+        "- `<id> <event name>/flyers/` - extra flyer variants from the zip, if any\n"
         "- `_unassigned/` - archive items not mapped to an event in pipeline.json\n\n"
+        "Folder naming: sportrix event id first, then the slug with '-' replaced by spaces,\n"
+        "all lowercase. This is for the library only; the CDN still uses `id-<id>-<slug>`.\n\n"
+        "Event zips only contained images + 13 mp4 videos in `21. Sportrix...zip`; videos are\n"
+        "not copied here (they stay inside the source archive).\n\n"
         "Events that had no source in the Drive archive are synced from `kompetisi/`:\n"
         "`banner.jpeg` + `photos/photo-1..6.jpeg` (compressed selection only, no originals).\n\n"
         "`cdn_pipeline.py run` still reads the Drive archive (through `pipeline.json`);\n"

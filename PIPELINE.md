@@ -83,30 +83,40 @@ curl.exe "https://purge.jsdelivr.net/gh/aryareswara/sportrix-cdn@main/kompetisi/
 ## Source library (`drive/`)
 
 `drive/` is the organised, local copy of everything that came out of the Drive
-archive. It is gitignored (originals are ~880 MB) and rebuilt with:
+archive (plus `kompetisi/`-seeded assets for events the archive did not cover).
+It is gitignored (~1 GB, not part of the repo) and rebuilt with:
 
 ```powershell
 .\.venv\Scripts\python cdn_pipeline.py drive --archive "C:\Users\<you>\Downloads\drive-download-....zip"
 ```
 
+Naming: `<id> <event name>` — sportrix event id first, slug with `-` replaced by
+spaces, all lowercase. The CDN side (`kompetisi/`) keeps `id-<id>-<slug>`.
+
 ```
 drive/
-  id-8-tirta-benteng-fun-swimming-competition-ft-area/
+  8 tirta benteng fun swimming competition ft area/
     banner.png            <- canonical flyer (loose flyer source wins over zip flyer)
     photos/               <- ALL documentation photos from the zip, originals untouched
-      IMG20240601071019.jpg ...
-  id-12-.../ banner.png + photos/ (13)
-  id-19-.../ banner.png + photos/ (52)
-  id-21-.../ banner.png + photos/ (39)
-  id-22-.../ banner.png + photos/ (24)
-  id-26-.../ ... id-40-.../ banner.<ext> only (flyer-only events)
+      IMG20240601071019.jpg ...   (12)
+  12 tirta benteng swimming competition series 2/   banner.png + photos/ (13)
+  19 sportrix funswimming competition 2025/         banner.png + photos/ (52)
+  21 shero fun swimming competition 2025/           banner.png + photos/ (39)
+  22 yss fun swim competition 2026/                 banner.png + photos/ (24)
+  3 area speed challenge 2025/ ... 18 pamulang sport centre fun swimming 2025/
+    banner.jpeg + photos/photo-1..6.jpeg            (seeded from kompetisi, compressed)
+  26 vireta swimming festival 2026/ ... 40 area fun swimming competition 2026/
+    banner.png|jpeg only                            (flyer-only events)
   _unassigned/            <- archive items with no event mapping (2.png, 3.png)
 ```
 
-The library mirrors the `kompetisi/` folder names, so adding/curating assets later
-is straightforward: drop photos into `photos/`, then rerun `run` (selection +
-compression only happen on the way to `kompetisi/`). Staging files in `_tmp/`
-are removed after building `drive/` unless `--keep-tmp` is passed.
+Only 5 event zips were in the downloaded Drive archive (numbered 7, 16, 21, 22, 23):
+12 + 13 + 52 + 39 + 24 = **140 originals**, all present under `photos/`. The archive's
+13 `.mp4` videos (all inside `21. Sportrix...zip`) are intentionally not extracted,
+and the rest of the numbered series (other zip numbers) was never in this archive.
+Adding/curating assets is straightforward: drop photos into `photos/`, then rerun
+`run` (selection + compression only happen on the way to `kompetisi/`). Staging
+files in `_tmp/` are removed after building `drive/` unless `--keep-tmp` is passed.
 
 Events that had **no source in the Drive archive** (ids 3-7, 9-11, 17, 18) are
 seeded from `kompetisi/` instead: `banner.jpeg` + `photos/photo-1..6.jpeg`
