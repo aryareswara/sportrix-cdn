@@ -19,11 +19,30 @@ The goal is predictable image URLs for API consumers.
 |  |  |- photo-2.jpeg
 |  |  |- ...
 |- build_manifest.py
+|- cdn_pipeline.py
+|- pipeline.json
+|- requirements.txt
 |- manifest.json
 |- manifest.cdn.json
+|- PIPELINE.md
 |- CDN_QUICKSTART.md
 |- GUIDE.md
 ```
+
+## Automated Pipeline (Drive -> CDN)
+
+Event zips and flyers from the Sportrix Drive folder are processed by
+`cdn_pipeline.py` (see `PIPELINE.md`):
+
+```powershell
+.\.venv\Scripts\python cdn_pipeline.py status
+.\.venv\Scripts\python cdn_pipeline.py run --archive "C:\path\drive-download-....zip" --dry-run
+.\.venv\Scripts\python cdn_pipeline.py run --archive "C:\path\drive-download-....zip"
+```
+
+It picks the flyer as `banner.jpeg`, randomly picks 6 non-flyer documentation
+photos as `photo-1..6.jpeg`, compresses everything to <=1600px JPEG, writes into
+`kompetisi/id-<id>-<slug>/`, and rebuilds both manifests.
 
 ## Naming Rules (Important)
 

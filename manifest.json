@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-03-04T22:14:36.445602+00:00",
+  "generated_at": "2026-12-31T06:16:20.863800+00:00",
   "source": "kompetisi",
   "cdn_base": null,
   "events": [
@@ -74,6 +74,20 @@
       ]
     },
     {
+      "id": 8,
+      "slug": "tirta-benteng-fun-swimming-competition-ft-area",
+      "folder": "id-8-tirta-benteng-fun-swimming-competition-ft-area",
+      "banner": "kompetisi/id-8-tirta-benteng-fun-swimming-competition-ft-area/banner.jpeg",
+      "photos": [
+        "kompetisi/id-8-tirta-benteng-fun-swimming-competition-ft-area/photo-1.jpeg",
+        "kompetisi/id-8-tirta-benteng-fun-swimming-competition-ft-area/photo-2.jpeg",
+        "kompetisi/id-8-tirta-benteng-fun-swimming-competition-ft-area/photo-3.jpeg",
+        "kompetisi/id-8-tirta-benteng-fun-swimming-competition-ft-area/photo-4.jpeg",
+        "kompetisi/id-8-tirta-benteng-fun-swimming-competition-ft-area/photo-5.jpeg",
+        "kompetisi/id-8-tirta-benteng-fun-swimming-competition-ft-area/photo-6.jpeg"
+      ]
+    },
+    {
       "id": 9,
       "slug": "area-fun-swimming-championship",
       "folder": "id-9-area-fun-swimming-championship",
@@ -120,7 +134,14 @@
       "slug": "tirta-benteng-swimming-competition-series-2",
       "folder": "id-12-tirta-benteng-swimming-competition-series-2",
       "banner": "kompetisi/id-12-tirta-benteng-swimming-competition-series-2/banner.jpeg",
-      "photos": []
+      "photos": [
+        "kompetisi/id-12-tirta-benteng-swimming-competition-series-2/photo-1.jpeg",
+        "kompetisi/id-12-tirta-benteng-swimming-competition-series-2/photo-2.jpeg",
+        "kompetisi/id-12-tirta-benteng-swimming-competition-series-2/photo-3.jpeg",
+        "kompetisi/id-12-tirta-benteng-swimming-competition-series-2/photo-4.jpeg",
+        "kompetisi/id-12-tirta-benteng-swimming-competition-series-2/photo-5.jpeg",
+        "kompetisi/id-12-tirta-benteng-swimming-competition-series-2/photo-6.jpeg"
+      ]
     },
     {
       "id": 17,
@@ -155,6 +176,104 @@
       "slug": "sportrix-funswimming-competition-2025",
       "folder": "id-19-sportrix-funswimming-competition-2025",
       "banner": "kompetisi/id-19-sportrix-funswimming-competition-2025/banner.jpeg",
+      "photos": [
+        "kompetisi/id-19-sportrix-funswimming-competition-2025/photo-1.jpeg",
+        "kompetisi/id-19-sportrix-funswimming-competition-2025/photo-2.jpeg",
+        "kompetisi/id-19-sportrix-funswimming-competition-2025/photo-3.jpeg",
+        "kompetisi/id-19-sportrix-funswimming-competition-2025/photo-4.jpeg",
+        "kompetisi/id-19-sportrix-funswimming-competition-2025/photo-5.jpeg",
+        "kompetisi/id-19-sportrix-funswimming-competition-2025/photo-6.jpeg"
+      ]
+    },
+    {
+      "id": 21,
+      "slug": "shero-fun-swimming-competition-2025",
+      "folder": "id-21-shero-fun-swimming-competition-2025",
+      "banner": "kompetisi/id-21-shero-fun-swimming-competition-2025/banner.jpeg",
+      "photos": [
+        "kompetisi/id-21-shero-fun-swimming-competition-2025/photo-1.jpeg",
+        "kompetisi/id-21-shero-fun-swimming-competition-2025/photo-2.jpeg",
+        "kompetisi/id-21-shero-fun-swimming-competition-2025/photo-3.jpeg",
+        "kompetisi/id-21-shero-fun-swimming-competition-2025/photo-4.jpeg",
+        "kompetisi/id-21-shero-fun-swimming-competition-2025/photo-5.jpeg",
+        "kompetisi/id-21-shero-fun-swimming-competition-2025/photo-6.jpeg"
+      ]
+    },
+    {
+      "id": 22,
+      "slug": "yss-fun-swim-competition-2026",
+      "folder": "id-22-yss-fun-swim-competition-2026",
+      "banner": "kompetisi/id-22-yss-fun-swim-competition-2026/banner.jpeg",
+      "photos": [
+        "kompetisi/id-22-yss-fun-swim-competition-2026/photo-1.jpeg",
+        "kompetisi/id-22-yss-fun-swim-competition-2026/photo-2.jpeg",
+        "kompetisi/id-22-yss-fun-swim-competition-2026/photo-3.jpeg",
+        "kompetisi/id-22-yss-fun-swim-competition-2026/photo-4.jpeg",
+        "kompetisi/id-22-yss-fun-swim-competition-2026/photo-5.jpeg",
+        "kompetisi/id-22-yss-fun-swim-competition-2026/photo-6.jpeg"
+      ]
+    },
+    {
+      "id": 26,
+      "slug": "vireta-swimming-festival-2026",
+      "folder": "id-26-vireta-swimming-festival-2026",
+      "banner": "kompetisi/id-26-vireta-swimming-festival-2026/banner.jpeg",
+      "photos": []
+    },
+    {
+      "id": 28,
+      "slug": "banten-finswimming-festival",
+      "folder": "id-28-banten-finswimming-festival",
+      "banner": "kompetisi/id-28-banten-finswimming-festival/banner.jpeg",
+      "photos": []
+    },
+    {
+      "id": 30,
+      "slug": "sportrix-swimming-competition-2026-series-2",
+      "folder": "id-30-sportrix-swimming-competition-2026-series-2",
+      "banner": "kompetisi/id-30-sportrix-swimming-competition-2026-series-2/banner.jpeg",
+      "photos": []
+    },
+    {
+      "id": 31,
+      "slug": "festival-renang-antar-pelajar-perkumpulan-fun",
+      "folder": "id-31-festival-renang-antar-pelajar-perkumpulan-fun",
+      "banner": "kompetisi/id-31-festival-renang-antar-pelajar-perkumpulan-fun/banner.jpeg",
+      "photos": []
+    },
+    {
+      "id": 32,
+      "slug": "festival-renang-antar-pelajar-perkumpulan-prestasi",
+      "folder": "id-32-festival-renang-antar-pelajar-perkumpulan-prestasi",
+      "banner": "kompetisi/id-32-festival-renang-antar-pelajar-perkumpulan-prestasi/banner.jpeg",
+      "photos": []
+    },
+    {
+      "id": 36,
+      "slug": "jati-ombo-swimming-festival-2026",
+      "folder": "id-36-jati-ombo-swimming-festival-2026",
+      "banner": "kompetisi/id-36-jati-ombo-swimming-festival-2026/banner.jpeg",
+      "photos": []
+    },
+    {
+      "id": 37,
+      "slug": "tirta-benteng-swimming-competition-series-3-prestasi",
+      "folder": "id-37-tirta-benteng-swimming-competition-series-3-prestasi",
+      "banner": "kompetisi/id-37-tirta-benteng-swimming-competition-series-3-prestasi/banner.jpeg",
+      "photos": []
+    },
+    {
+      "id": 38,
+      "slug": "tirta-benteng-swimming-competition-series-3-fun-series",
+      "folder": "id-38-tirta-benteng-swimming-competition-series-3-fun-series",
+      "banner": "kompetisi/id-38-tirta-benteng-swimming-competition-series-3-fun-series/banner.jpeg",
+      "photos": []
+    },
+    {
+      "id": 40,
+      "slug": "area-fun-swimming-competition-2026",
+      "folder": "id-40-area-fun-swimming-competition-2026",
+      "banner": "kompetisi/id-40-area-fun-swimming-competition-2026/banner.jpeg",
       "photos": []
     }
   ]

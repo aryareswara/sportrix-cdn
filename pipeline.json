@@ -1,0 +1,107 @@
+{
+  "drive_folder_id": "1EoUcN43201fusok6dhL-Gum2IFWJTQaJ",
+  "cdn_base": "https://cdn.jsdelivr.net/gh/aryareswara/sportrix-cdn@main/kompetisi",
+  "api_url": "https://speedzone.id/api/kompetisi",
+  "photos_per_event": 6,
+  "banner_max_side": 1600,
+  "photo_max_side": 1600,
+  "jpeg_quality": 82,
+  "sources": [
+    {
+      "key": "tirta-benteng-2024",
+      "kind": "zip",
+      "item": "7. Tirta Benteng Funswim 1 Juni 2024.zip",
+      "event_id": 8
+    },
+    {
+      "key": "tirta-benteng-series-2-2025",
+      "kind": "zip",
+      "item": "16. TBSC 28 Juni 2025.zip",
+      "event_id": 12
+    },
+    {
+      "key": "sportrix-fun-swimming-2025",
+      "kind": "zip",
+      "item": "21. Sportrix Fun Swimming 22 November 2025.zip",
+      "event_id": 19
+    },
+    {
+      "key": "shero-2025",
+      "kind": "zip",
+      "item": "22. Shero 20 Desember 2025.zip",
+      "event_id": 21
+    },
+    {
+      "key": "yss-2026",
+      "kind": "zip",
+      "item": "23. YSS 25 Januari 2026.zip",
+      "event_id": 22
+    },
+    {
+      "key": "shero-2025-flyer",
+      "kind": "image",
+      "item": "Flyer Shero.png",
+      "event_id": 21
+    },
+    {
+      "key": "yss-2026-flyer",
+      "kind": "image",
+      "item": "FLYER fun swim.png",
+      "event_id": 22
+    },
+    {
+      "key": "vireta-2026-flyer",
+      "kind": "image",
+      "item": "vireta swim festival-5.png",
+      "event_id": 26
+    },
+    {
+      "key": "banten-finswimming-2026-flyer",
+      "kind": "image",
+      "item": "1.png",
+      "event_id": 28
+    },
+    {
+      "key": "sportrix-series-2-2026-flyer",
+      "kind": "image",
+      "item": "flyer.jpeg",
+      "event_id": 30
+    },
+    {
+      "key": "festival-renang-fun-2026-flyer",
+      "kind": "image",
+      "item": "Flayer-2.png",
+      "event_id": 31
+    },
+    {
+      "key": "festival-renang-prestasi-2026-flyer",
+      "kind": "image",
+      "item": "Flayer festival renang.png",
+      "event_id": 32
+    },
+    {
+      "key": "jati-ombo-2026-flyer",
+      "kind": "image",
+      "item": "jati ombo-5.png",
+      "event_id": 36
+    },
+    {
+      "key": "tirta-benteng-series-3-prestasi-flyer",
+      "kind": "image",
+      "item": "WhatsApp Image 2026-10-01 at 05.50.46.jpeg",
+      "event_id": 37
+    },
+    {
+      "key": "tirta-benteng-series-3-fun-flyer",
+      "kind": "image",
+      "item": "WhatsApp Image 2026-10-01 at 05.50.46.jpeg",
+      "event_id": 38
+    },
+    {
+      "key": "area-fun-swimming-2026-flyer",
+      "kind": "image",
+      "item": "WhatsApp Image 2026-11-23 at 15.51.17.jpeg",
+      "event_id": 40
+    }
+  ]
+}
